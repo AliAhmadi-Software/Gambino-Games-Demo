@@ -2,7 +2,7 @@
 #family .eyebrow{justify-content:center;color:#f7c1a0}#family .eyebrow:after{content:"";height:2px;background:currentColor;width:46px}
 #family h2{margin-bottom:22px}
 .familyMotto{margin:0 auto 62px;text-align:center}
-.familyMotto span{font:italic clamp(1.7rem,3vw,2.85rem)/1.2 Georgia,serif;color:#f8daaa}
+.familyMotto span{font-size:clamp(2.55rem,4.6vw,5rem);line-height:1.1}
 .familyMotto strong{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px;
   font:normal clamp(.85rem,1.3vw,1.05rem)/1.3 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff4e8}
 .familyMotto strong:before,.familyMotto strong:after{content:"";width:min(10vw,62px);height:1px;background:#b98c5d}
