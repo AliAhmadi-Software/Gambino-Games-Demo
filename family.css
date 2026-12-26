@@ -1,6 +1,12 @@
 #family{background:radial-gradient(ellipse at 50% 22%,#410c10 0,transparent 52%),linear-gradient(#070505,#100e0e);text-align:center;overflow:hidden}
 #family .eyebrow{justify-content:center;color:#f7c1a0}#family .eyebrow:after{content:"";height:2px;background:currentColor;width:46px}
-#family h2{margin-bottom:60px}.tree,.crew{display:flex;flex-direction:column;align-items:center}
+#family h2{margin-bottom:22px}
+.familyMotto{margin:0 auto 62px;text-align:center}
+.familyMotto span{font:italic clamp(1.7rem,3vw,2.85rem)/1.2 Georgia,serif;color:#f8daaa}
+.familyMotto strong{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px;
+  font:normal clamp(.85rem,1.3vw,1.05rem)/1.3 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff4e8}
+.familyMotto strong:before,.familyMotto strong:after{content:"";width:min(10vw,62px);height:1px;background:#b98c5d}
+.tree,.crew{display:flex;flex-direction:column;align-items:center}
 .file{width:205px;position:relative;padding:6px;border:1px solid #78574f;background:linear-gradient(135deg,#63242a,#190f10 50%,#71343a);box-shadow:1px 2px #44201f,2px 4px #210a08,3px 6px #0e0909,0 22px 30px #0009;border-radius:14px;transform:perspective(950px) rotateX(5deg) rotateY(6deg);z-index:1}
 .file.boss{width:clamp(220px,23vw,290px);border-color:#e8c793;background:linear-gradient(140deg,#ffdfa5,#876035 34%,#291b10 50%,#e8bc7a 76%,#8e5b2a);transform:perspective(950px) rotateX(4deg) rotateY(-7deg)}
 .frame{border-radius:9px;background:linear-gradient(140deg,#27201f,#100e0e);padding:9px 9px 15px;transform-style:preserve-3d;position:relative}
@@ -166,27 +172,39 @@ section#partners{
 .studioCast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,32px);max-width:1120px;margin:auto}
 .partnerCard{
   position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;
-  background:linear-gradient(135deg,#402c20,#15100e 42%,#0c0909);padding:10px 10px 23px;
-  box-shadow:inset 0 0 0 4px #150f0e,inset 0 0 0 5px #99714970,0 18px 26px #0009;
-  border:1px solid #c89a5c;border-radius:6px;transition:transform .35s,border-color .35s;
-  transform:perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))
+  padding:15px 15px 24px;border:1px solid #c09b73;border-radius:15px;
+  background:linear-gradient(140deg,#66707a,#242830 38%,#101317 64%,#68615a);
+  box-shadow:inset 0 1px #e8e0d9,0 2px #62503e,0 4px #393434,0 6px #171517,0 22px 30px #000b;
+  transform:perspective(1000px) rotateX(3deg);transform-style:preserve-3d;
+  transition:border-color .22s,box-shadow .22s
 }
-.partnerCard:is(:hover,:focus-visible){color:#fff3dd;border-color:#ffe8b1;translate:0 -4px}
-.portraitPrint{display:grid;width:100%;aspect-ratio:1;place-items:center;overflow:hidden;background:#2d1714}
-.portraitPrint img{width:100%;height:100%;object-fit:cover}
 .partnerCard:before{
-  content:"◆";position:absolute;left:50%;top:0;transform:translate(-50%,-40%) rotate(45deg);
-  background:#781318;color:#efc888;line-height:24px;width:24px;border:1px solid #ca9757;box-shadow:2px 3px 4px #0008
+  content:"";position:absolute;inset:6px;border-radius:9px;
+  background:linear-gradient(145deg,#292d34,#101115 72%);box-shadow:inset 0 1px 3px #0009
 }
-.partnerCard strong{display:grid;align-items:center;font:normal clamp(1.05rem,2.1vw,1.65rem)/1.16 Anton,sans-serif;min-height:2lh;letter-spacing:0;margin:20px auto 9px;text-wrap:balance;overflow-wrap:anywhere;max-width:100%}
-.partnerCard .craft{font-size:clamp(.85rem,1.28vw,1.03rem);letter-spacing:.08em;color:#e5ba7e}
+.partnerCard:is(:hover,:focus-visible){
+  color:#fff3dd;border-color:#ffe1b2;
+  box-shadow:0 0 0 1px #deb787,0 3px #775c45,0 6px #171517,0 22px 32px #000c
+}
+.portraitPrint{display:grid;width:100%;aspect-ratio:1;place-items:center;overflow:hidden;background:#22262a;border-radius:5px;transform:translateZ(4px)}
+.portraitPrint img{width:100%;height:100%;object-fit:cover}
+.partnerSuit{
+  position:absolute;top:17px;left:17px;width:25px;height:30px;font:20px/28px Georgia;
+  background:linear-gradient(140deg,#49535b,#22262e);border:1px solid #d5b78e;
+  color:#f6d5aa;border-radius:4px;box-shadow:0 4px 9px #0007;transform:translateZ(14px)
+}
+.partnerRank{font:1rem Barlow,sans-serif;letter-spacing:.13em;color:#d9af82;margin-top:16px;transform:translateZ(10px)}
+.partnerCard strong{display:grid;align-items:center;font:normal clamp(1.05rem,2.1vw,1.58rem)/1.16 Anton,sans-serif;min-height:2lh;letter-spacing:0;margin:6px auto 9px;text-wrap:balance;overflow-wrap:anywhere;max-width:100%;transform:translateZ(15px)}
+.partnerCard .craft{font-size:clamp(.85rem,1.28vw,1.03rem);letter-spacing:.06em;color:#c7ccd1;transform:translateZ(6px)}
 .visitStudio{display:inline-flex;align-items:center;gap:14px;color:#ffdb9c;border-bottom:1px solid #986d42;margin-top:38px;padding:8px 0}
 @media(min-width:801px) and (max-width:1150px){nav{gap:1.65vw;left:47%}nav a{font-size:1.48vw}}
 @media(max-width:800px){
   section#partners{padding-inline:6vw}
   .studioCast{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px;row-gap:30px}
-  .partnerCard{padding:7px 7px 16px}
-  .partnerCard strong{font-size:clamp(.95rem,4.35vw,1.4rem);margin-top:14px}
+  .partnerCard{padding:10px 10px 16px}
+  .partnerSuit{top:12px;left:12px;width:21px;height:25px;font:17px/23px Georgia}
+  .partnerRank{font-size:.84rem;margin-top:12px}
+  .partnerCard strong{font-size:clamp(.95rem,4.35vw,1.4rem)}
   .partnerCard .craft{letter-spacing:.04em}
   #partners h2{font-size:12vw}
   #partners p{font-size:1rem}
