@@ -93,3 +93,17 @@
 @media(max-width:650px){
   .tree .file:is(.advisor,.underboss,.capo) h3{font-size:clamp(.86rem,4vw,1.24rem)}
 }
+
+.tree .troops .file.soldier:only-child{width:min(28vw,185px)}
+.tree .troops .frame{container-type:inline-size}
+.tree .troops .soldier h3{
+  font-size:clamp(.83rem,16cqw,1.43rem);
+  line-height:1.16;
+  text-wrap:balance;
+  min-height:2lh;
+  margin:8px auto;
+  display:grid;
+  align-items:center;
+}
+.tree .troops .soldier h3.long-name{font-size:12.4cqw;min-height:min(37cqw,3.32rem)}
+.tree .troops .soldier .role{font-size:clamp(.62rem,10cqw,.92rem);letter-spacing:.015em}
