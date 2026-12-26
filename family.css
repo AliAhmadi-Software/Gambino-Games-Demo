@@ -1,0 +1,95 @@
+#family{background:radial-gradient(ellipse at 50% 22%,#410c10 0,transparent 52%),linear-gradient(#070505,#100e0e);text-align:center;overflow:hidden}
+#family .eyebrow{justify-content:center;color:#f7c1a0}#family .eyebrow:after{content:"";height:2px;background:currentColor;width:46px}
+#family h2{margin-bottom:60px}.tree,.crew{display:flex;flex-direction:column;align-items:center}
+.file{width:205px;position:relative;padding:6px;border:1px solid #78574f;background:linear-gradient(135deg,#63242a,#190f10 50%,#71343a);box-shadow:1px 2px #44201f,2px 4px #210a08,3px 6px #0e0909,0 22px 30px #0009;border-radius:14px;transform:perspective(950px) rotateX(5deg) rotateY(6deg);z-index:1}
+.file.boss{width:clamp(220px,23vw,290px);border-color:#e8c793;background:linear-gradient(140deg,#ffdfa5,#876035 34%,#291b10 50%,#e8bc7a 76%,#8e5b2a);transform:perspective(950px) rotateX(4deg) rotateY(-7deg)}
+.frame{border-radius:9px;background:linear-gradient(140deg,#27201f,#100e0e);padding:9px 9px 15px;transform-style:preserve-3d;position:relative}
+.photo{background:radial-gradient(#671b21,#25080a);aspect-ratio:1;display:grid;place-items:center;border-radius:5px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.photo b{font:4rem Anton}
+.suit{position:absolute;top:16px;left:16px;width:32px;height:38px;line-height:36px;font-size:23px;background:#95181d;box-shadow:0 4px 12px #0006;border:1px solid #f8c49885;color:#fff5d4;border-radius:4px;transform:translateZ(15px)}
+.rank,.role{display:block;font:1rem Barlow;letter-spacing:.14em;text-transform:uppercase;overflow-wrap:anywhere}
+.rank{color:#ff6467;margin:14px 0 5px;transform:translateZ(12px)}.boss .rank{color:#ffcd87}.role{color:#c5b9af;letter-spacing:.04em;font-size:.95rem}
+.file h3{font-size:1.8rem;margin:6px 0 9px;overflow-wrap:anywhere;line-height:1.12;transform:translateZ(18px)}
+.vacant{width:174px}.vacant .photo{aspect-ratio:1.7;background:linear-gradient(135deg,#392e2b,#241e1f)}.vacant svg{fill:#110e0e;height:78px}
+.stem{width:2px;height:44px;background:#bb5149;position:relative}.stem:after{content:"";position:absolute;top:48%;left:-3px;transform:rotate(45deg);width:8px;height:8px;background:#ffa88d}
+.branches,.squad{display:flex;justify-content:center;flex-wrap:wrap;gap:28px;max-width:100%}.branches:has(.crew:nth-child(2)),.squad:has(.file:nth-child(2)){border-top:1px solid #ad4949;padding-top:20px}.crew{max-width:100%}
+#sound{z-index:9}.solid~main #sound{position:fixed;right:18px;bottom:18px;background:#100909eb;border:1px solid #773236;border-radius:5px;padding:9px 14px}
+@media(max-width:650px){.branches,.squad{gap:13px}.file:not(.boss){width:min(39vw,175px)}.file h3{font-size:1.4rem}.rank{font-size:.88rem}.frame{padding:5px 5px 12px}.suit{left:9px;top:9px;width:25px;height:30px;line-height:26px;font-size:18px}.vacant svg{max-height:60px}.solid~main #sound{right:9px;bottom:10px}}
+
+.throne{position:relative;margin:54px 0 12px;isolation:isolate;perspective:1100px}
+.throne:before{content:"";position:absolute;inset:-22% -68%;background:radial-gradient(ellipse,#fc9e372b,transparent 60%),repeating-conic-gradient(from 5deg,#f417170b 0deg 4deg,transparent 5deg 11deg);mask-image:radial-gradient(ellipse,black,transparent 68%);z-index:-2}
+.throne .boss{width:clamp(250px,30vw,365px);padding:8px;box-shadow:0 0 0 1px #98512a,0 0 0 4px #271813,0 0 0 5px #ba864d,0 14px 25px #000d,0 0 65px #ff84173b;transform:perspective(950px) rotateX(3deg);transition:transform .35s}
+.throne .boss:hover{transform:perspective(950px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) translateZ(12px)}
+.boss .frame{background:linear-gradient(155deg,#442d19,#100e0d 65%);padding:12px 12px 26px}
+.boss .photo{position:relative;border:2px solid #e6bd7e}
+.boss .photo:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff5 48%,transparent 62%);transform:translateX(-110%);animation:flash 7s infinite}
+@keyframes flash{0%,68%{transform:translateX(-110%)}98%,100%{transform:translateX(110%)}}
+.boss .suit{display:none}.boss .rank{letter-spacing:.32em;font-size:1.12rem;margin:18px 0 7px}.boss .rank:before,.boss .rank:after{content:"◆";font-size:10px;margin:0 14px;vertical-align:middle}
+.boss h3{font-size:clamp(2.4rem,4vw,3.5rem);color:#f7d690;background:linear-gradient(#fff4cd,#edbe73 67%,#a66421);background-clip:text;-webkit-text-fill-color:transparent}
+.royal{position:absolute;top:-68px;left:50%;transform:translateX(-50%);width:96px;z-index:2;filter:drop-shadow(0 4px 4px #260907)}
+.ace{position:absolute;width:79%;height:83%;top:11%;background:linear-gradient(135deg,#f8dfb5,#bb935d);border-radius:14px;padding:10px 12px;box-shadow:0 8px 20px #000b,inset 0 0 0 4px #e2bb82,inset 0 0 0 6px #9d743d;font:bold 2.1rem/.95 Georgia}
+.left{transform:rotate(-17deg);left:-16%;text-align:left;color:#17100d}.right{transform:rotate(17deg);right:-16%;text-align:right;color:#ad111b}
+@media(max-width:580px){.throne .boss{width:60vw}.ace{font-size:1.4rem;padding:9px}.boss .frame{padding:7px 7px 16px}.royal{width:80px;top:-56px}.boss h3{font-size:2.1rem}}
+@media(prefers-reduced-motion:reduce){.boss .photo:after{display:none}}
+.tree{position:relative;width:min(1210px,100%);margin:auto}
+.tree .throne{z-index:2}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wires path{fill:none;stroke:#db574b;stroke-width:1.8}
+.wires .indirect{stroke:#deb586;stroke-dasharray:5 6;stroke-width:1.6}
+.officers,.divisions{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;align-items:start;gap:24px;margin-top:78px}
+.key{align-self:center;text-align:left;display:grid;gap:10px;color:#ead8c8;font:1rem Barlow;letter-spacing:.05em;text-transform:uppercase}
+.key span:before{content:'';display:inline-block;width:36px;vertical-align:middle;border-top:2px solid #db574b;margin-right:14px}
+.key span+span:before{border-top:2px dashed #deb586}
+.tree .file:not(.boss){width:min(17vw,195px);transform:perspective(900px) rotateX(3deg)}
+.tree .file:not(.boss):hover{transform:perspective(850px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) translateZ(14px)}
+.tree .advisor{margin-top:-44px}
+.divisions:has(.unit:only-child){display:flex;justify-content:center}
+.unit{width:100%;display:flex;flex-direction:column;align-items:center}
+.troops,.partners,.reserve{display:flex;flex-wrap:wrap;gap:16px;align-items:start;justify-content:center}
+.troops:not(:empty){margin-top:58px;width:100%}
+.partners,.reserve{margin-top:80px;width:100%}
+.tree .file:is(.soldier,.associate){width:min(12.2vw,150px)}
+.tree .file:is(.soldier,.associate) h3{font-size:1.32rem}
+.tree .associate{border-color:#9e7e54;background:linear-gradient(145deg,#866840,#211b11)}
+.tree .associate .rank{color:#e0b67c}
+.tree .file:not(.boss) .rank{font-size:.92rem;letter-spacing:.09em}
+.tree .file:not(.boss) .role{font-size:.9rem}
+.tree .file:not(.boss) .suit{font-size:18px;width:24px;height:28px;line-height:26px;top:12px;left:12px}
+.miniLogo{width:65px;height:65px;object-fit:contain;margin-bottom:20px}
+.concept+.concept{border-top:1px solid #ffffff28;margin-top:45px}
+.concept h3,.concept p{overflow-wrap:anywhere}
+@media(max-width:1050px){
+#family{padding-inline:3vw}
+.tree .file:not(.boss){width:min(23vw,180px)}
+.tree .file:is(.soldier,.associate){width:min(13.8vw,145px)}
+.troops{gap:8px}.tree .file:not(.boss) .frame{padding:5px 5px 12px}
+.officers,.divisions{gap:10px}
+}
+@media(max-width:760px){
+#family{padding-inline:2vw}.officers,.divisions{margin-top:55px;gap:6px}
+.tree .file:not(.boss){width:min(30vw,160px);padding:3px}
+.tree .file:is(.soldier,.associate){width:min(27vw,130px)}
+.troops{flex-direction:column;align-items:center;gap:20px}
+.troops:not(:empty){margin-top:35px}
+.tree .file:not(.boss) .rank{font-size:clamp(.68rem,2.8vw,.85rem);letter-spacing:.02em;margin:9px 0 3px}
+.tree .file:not(.boss) .role{font-size:.77rem;letter-spacing:0}
+.tree .file:not(.boss) h3{font-size:clamp(1rem,3.8vw,1.4rem)}
+.tree .advisor{margin-top:-24px}
+.key{font-size:.76rem;letter-spacing:0}.key span:before{display:block;width:28px;margin-bottom:4px}
+.tree .file:not(.boss) .suit{width:18px;height:21px;line-height:19px;font-size:14px;top:7px;left:7px}
+.partners,.reserve{gap:9px;margin-top:50px}
+.tree .partners .file{width:min(21.5vw,125px)}
+.tree .partners .file .rank{font-size:.67rem}
+}
+
+/* Balance full names across the same two lines in every leadership card. */
+.tree .file:is(.advisor,.underboss,.capo) h3{
+  font-size:clamp(1.2rem,2.1vw,1.65rem);
+  line-height:1.16;
+  text-wrap:balance;
+  min-height:2lh;
+  max-width:9ch;
+  margin:8px auto 10px;
+}
+@media(max-width:650px){
+  .tree .file:is(.advisor,.underboss,.capo) h3{font-size:clamp(.86rem,4vw,1.24rem)}
+}

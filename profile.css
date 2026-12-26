@@ -1,0 +1,31 @@
+.file .inspect{position:absolute;inset:0;z-index:5;width:100%;border-radius:inherit;transform:translateZ(26px)}
+.file .inspect:focus-visible{outline:3px solid #ffde89;outline-offset:5px}
+.file:has(.inspect):hover{box-shadow:0 0 0 2px #efb16b,0 20px 45px #000b}
+#record{width:min(736px,94vw);max-height:91svh;padding:clamp(11px,2vw,21px);color:#312419;
+background:radial-gradient(ellipse at 19% 17%,#fbefc9,transparent 47%),radial-gradient(ellipse at 83% 80%,#ecc993,transparent 59%),#d6b586;
+border:1px solid #9f7042;box-shadow:inset 0 0 50px #8e521693,0 30px 110px #000d;border-radius:5px;color-scheme:light;isolation:isolate}
+#record[open]{animation:fileIn .38s cubic-bezier(.2,.7,.3,1.12)}
+@keyframes fileIn{from{opacity:0;transform:perspective(1000px) rotateX(15deg) rotate(-4deg) translateY(25px)}to{opacity:1;transform:none}}
+#record::backdrop{background:#0a0303d6;backdrop-filter:blur(7px)}
+#record form{position:absolute;right:5px;top:5px;z-index:2}
+#record button{width:36px;height:36px;border:1px solid #4a2716;border-radius:50%;background:#341e17;color:#ffefd1;font:25px/1 Georgia;box-shadow:0 2px 5px #45210f50}
+#record button:hover{background:#881512}
+.ledger{border:4px double #523622;padding:clamp(14px,3vw,30px);position:relative;font:1rem/1.45 'Courier New',monospace;overflow-wrap:anywhere}
+.ledger:after{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='165' height='165'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.52' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.38}
+.stampHead,.imprint{display:flex;align-items:center;gap:15px}
+.stampHead{font:bold clamp(1.3rem,3.6vw,2.1rem)/1.05 Georgia;text-transform:uppercase;border-bottom:3px double;padding-bottom:14px}
+.seal{display:grid;place-items:center;min-width:58px;height:58px;border:4px double;border-radius:50%;font-size:2.4rem;box-shadow:inset 0 0 0 4px #d7b786,inset 0 0 0 5px #452d18}
+.ledger small,.ledger dt,.serial,.imprint{font:1rem Barlow;letter-spacing:.12em;color:#573722;text-transform:uppercase}
+.stampHead small{margin-top:4px}.serial{margin-left:auto;text-align:right;white-space:nowrap}.serial strong{color:#8b281c;font:bold 1.07rem 'Courier New'}
+.recordGrid{display:grid;grid-template-columns:39% 1fr;align-items:center;gap:7%;padding:24px 0}
+.mugshot{position:relative;transform:rotate(-2.5deg);padding:8px 8px 18px;background:#f9e8be;box-shadow:0 2px 5px #30170670}
+.mugshot:before{content:'';position:absolute;top:-5px;width:44%;height:18px;left:29%;background:#b59c65a6;z-index:1;transform:rotate(3deg)}
+.mugshot img,.mugshot b{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.65) sepia(.55) contrast(1.13);mix-blend-mode:multiply}
+.mugshot b{display:grid;place-items:center;background:#b9a483;font:5rem Anton}
+.stamp{font:normal 2.15rem/1 Anton;letter-spacing:.09em;text-transform:uppercase;transform:rotate(-8deg);display:inline-block;border:3px solid;outline:1px solid;outline-offset:2px;border-radius:3px;color:#a61d16;mix-blend-mode:multiply;opacity:.9;padding:4px 10px;margin:0 0 18px}
+#recordName{mask:none;margin:5px 0;font-size:clamp(1.85rem,4vw,3.4rem);line-height:1.12}
+.alias{font:italic bold 1.2rem Georgia}
+.ledger dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:14px 0 0;border-top:1px solid #634b35;padding-top:12px}
+.ledger dd{margin:0;font-weight:bold}.notes{border-top:1px solid;padding:12px 0}.notes p{white-space:pre-wrap;max-width:none;margin:6px 0;color:#312419;font-weight:bold;line-height:1.55}
+.imprint{border-top:3px double;padding-top:13px;justify-content:space-between;font-size:.86rem}.imprint i{font:italic 1.08rem Georgia;text-transform:none;letter-spacing:0}
+@media(max-width:540px){.seal,.imprint i{display:none}.ledger small,.ledger dt,.serial,.serial strong{font-size:.76rem}.stampHead{gap:5px;padding-top:8px}.recordGrid{grid-template-columns:38% 1fr;gap:5%;align-items:start}.mugshot{margin-top:8px;padding:5px 5px 12px}.stamp{font-size:1.35rem}.ledger dl{display:block;font-size:.92rem}.ledger dd{margin-bottom:5px}.alias{font-size:1rem}.imprint{justify-content:center}.notes p{font-size:.93rem}}
