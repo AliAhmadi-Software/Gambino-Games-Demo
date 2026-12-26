@@ -26,7 +26,7 @@ h2{font-size:clamp(4rem,6.3vw,10rem);margin:24px 0 32px}h3{font-size:clamp(2.8re
 blockquote{margin-top:2rem}section#join{
   position:relative;isolation:isolate;text-align:center;
   padding:clamp(54px,6vw,128px) 5vw;
-  background:linear-gradient(#08030385,transparent 24%,transparent 77%,#08030399),url(table.jpg) center/100% 100% no-repeat #4b0708;
+  background:linear-gradient(#08030385,transparent 24%,transparent 77%,#08030399),url(office-desk.jpg) center/100% 100% no-repeat #4b0708;
   border-block:1px solid #925e38;
   text-shadow:0 3px 14px #280405;
 }
@@ -36,7 +36,7 @@ blockquote{margin-top:2rem}section#join{
 #join .btn{border:1px solid #cb915f;box-shadow:0 7px 22px #11020299}
 @media(max-width:850px){
   section#join{background:#480607;overflow:hidden;padding-block:90px}
-  #join:before,#join:after{content:"";position:absolute;inset:0;z-index:-1;background:url(table.jpg) left top/190% auto no-repeat;mask-image:linear-gradient(150deg,#000 5%,transparent 43%)}
+  #join:before,#join:after{content:"";position:absolute;inset:0;z-index:-1;background:url(office-desk.jpg) left top/190% auto no-repeat;mask-image:linear-gradient(150deg,#000 5%,transparent 43%)}
   #join:after{background-position:right bottom;mask-image:linear-gradient(330deg,#000 5%,transparent 43%)}
   #join h2{font-size:clamp(3rem,11vw,5.5rem)}
   #join p{max-width:min(75vw,42ch)}
