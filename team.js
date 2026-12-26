@@ -30,26 +30,15 @@ function wireTree(){
  // The professor advises alongside the Boss, outside the reporting line.
  const level=(advisor.y+advisor.b)/2
  line({x:boss.x,b:level},{x:advisor.x,y:level},level,true)
- const units=all('.unit'), ends=[]
+ const units=all('.unit')
  for(const u of units){
   const capo=box(u.querySelector('.capo'))
   line(deputy,capo,deputy.b+(.48*(capo.y-deputy.b)))
   const troops=[...u.querySelectorAll('.soldier')].map(box)
   for(const s of troops)line(capo,s,(capo.b+troops[0].y)/2)
-  ends.push(...(troops.length?troops:[capo]))
  }
  for(const s of all('.reserve .soldier').map(box)){
   line(deputy,s,s.y-24)
-  ends.push(s)
- }
- const cards=all('.associate').map(box)
- const partners=cards.filter(p=>p.y===cards[0].y)
- if(partners.length){
-  const k=(Math.max(...ends.map(s=>s.b))+partners[0].y)/2
-  const xs=[...ends,...partners].map(node=>node.x)
-  line({x:Math.min(...xs),b:k},{x:Math.max(...xs),y:k},k,true)
-  for(const s of ends)line(s,{x:s.x,y:k},k,true)
-  for(const p of partners)line({x:p.x,b:k},p,k,true)
  }
 }
 const layout=new ResizeObserver(wireTree)

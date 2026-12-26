@@ -43,13 +43,11 @@
 .tree .file:not(.boss):hover{transform:perspective(850px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) translateZ(14px)}
 .divisions:has(.unit:only-child){display:flex;justify-content:center}
 .unit{width:100%;display:flex;flex-direction:column;align-items:center}
-.troops,.partners,.reserve{display:flex;flex-wrap:wrap;gap:16px;align-items:start;justify-content:center}
+.troops,.reserve{display:flex;flex-wrap:wrap;gap:16px;align-items:start;justify-content:center}
 .troops:not(:empty){margin-top:58px;width:100%}
-.partners,.reserve{margin-top:80px;width:100%}
-.tree .file:is(.soldier,.associate){width:min(12.2vw,150px)}
-.tree .file:is(.soldier,.associate) h3{font-size:1.32rem}
-.tree .associate{border-color:#9e7e54;background:linear-gradient(145deg,#866840,#211b11)}
-.tree .associate .rank{color:#e0b67c}
+.reserve{margin-top:80px;width:100%}
+.tree .file.soldier{width:min(12.2vw,150px)}
+.tree .file.soldier h3{font-size:1.32rem}
 .tree .file:not(.boss) .rank{font-size:.92rem;letter-spacing:.09em}
 .tree .file:not(.boss) .role{font-size:.9rem}
 .tree .file:not(.boss) .suit{font-size:18px;width:24px;height:28px;line-height:26px;top:12px;left:12px}
@@ -59,14 +57,14 @@
 @media(max-width:1050px){
 #family{padding-inline:3vw}
 .tree .file:not(.boss){width:min(23vw,180px)}
-.tree .file:is(.soldier,.associate){width:min(13.8vw,145px)}
+.tree .file.soldier{width:min(13.8vw,145px)}
 .troops{gap:8px}.tree .file:not(.boss) .frame{padding:5px 5px 12px}
 .officers,.divisions{gap:10px}
 }
 @media(max-width:760px){
 #family{padding-inline:2vw}.officers,.divisions{margin-top:55px;gap:6px}
 .tree .file:not(.boss){width:min(30vw,160px);padding:3px}
-.tree .file:is(.soldier,.associate){width:min(27vw,130px)}
+.tree .file.soldier{width:min(27vw,130px)}
 .troops{flex-direction:column;align-items:center;gap:20px}
 .troops:not(:empty){margin-top:35px}
 .tree .file:not(.boss) .rank{font-size:clamp(.68rem,2.8vw,.85rem);letter-spacing:.02em;margin:9px 0 3px}
@@ -74,9 +72,7 @@
 .tree .file:not(.boss) h3{font-size:clamp(1rem,3.8vw,1.4rem)}
 .key{font-size:.76rem;letter-spacing:0}.key span:before{display:block;width:28px;margin-bottom:4px}
 .tree .file:not(.boss) .suit{width:18px;height:21px;line-height:19px;font-size:14px;top:7px;left:7px}
-.partners,.reserve{gap:9px;margin-top:50px}
-.tree .partners .file{width:min(21.5vw,125px)}
-.tree .partners .file .rank{font-size:.67rem}
+.reserve{gap:9px;margin-top:50px}
 }
 
 /* Balance full names across the same two lines in every leadership card. */
@@ -146,19 +142,52 @@
   .council .throne{justify-self:end}
 }
 
-.tree .partners{gap:clamp(10px,1.8vw,26px)}
-.tree .partners .file.associate{width:min(21vw,218px)}
-.tree .partners .associate h3{
-  text-wrap:balance;font-size:clamp(1.05rem,2vw,1.52rem);
-  line-height:1.16;min-height:2lh;display:grid;align-items:center
+/* A separate studio spread, outside the family tree. */
+section#partners{
+  text-align:center;isolation:isolate;position:relative;
+  border-block:1px solid #8e653e;
+  background:radial-gradient(ellipse at 50% 38%,#70171899,transparent 71%),
+    repeating-linear-gradient(90deg,transparent 0 5px,#ffe4a009 5px 6px),
+    linear-gradient(110deg,#090707,#200c0c 46%,#0a0808);
 }
-.tree .partners .associate .role{
-  text-wrap:balance;line-height:1.2;min-height:2lh;display:grid;align-items:center
+#partners:before{
+  content:"";position:absolute;inset:12px;pointer-events:none;
+  border:3px double #bd905444;z-index:-1
 }
-.partnerSite{margin-top:32px;color:#edc18a;border-bottom:1px solid #96673d;padding:6px;letter-spacing:.13em}
-@media(max-width:760px){
-  .tree .partners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px;padding-inline:3vw;gap:18px 12px}
-  .tree .partners .file.associate{width:100%}
-  .tree .partners .associate h3{font-size:clamp(.97rem,4.35vw,1.35rem)}
-  .tree .partners .associate .rank{font-size:.82rem}
+#partners h2{margin:0 0 32px}
+.studioBrand{display:flex;align-items:center;justify-content:center;gap:4%;margin:auto;max-width:780px}
+.studioBrand:before,.studioBrand:after{
+  content:"";flex:1;height:5px;border-block:1px solid #e8ba75;
+  mask-image:linear-gradient(90deg,transparent,#000)
+}
+.studioBrand:after{transform:rotate(180deg)}
+.studioBrand img{width:clamp(170px,20vw,255px);height:auto;filter:drop-shadow(0 4px 5px #0009)}
+#partners p{font:1.13rem/1.45 Barlow,sans-serif;letter-spacing:.04em;margin:19px auto 42px;color:#eddfce;text-wrap:balance}
+.studioCast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,32px);max-width:1120px;margin:auto}
+.partnerCard{
+  position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;
+  background:linear-gradient(135deg,#402c20,#15100e 42%,#0c0909);padding:10px 10px 23px;
+  box-shadow:inset 0 0 0 4px #150f0e,inset 0 0 0 5px #99714970,0 18px 26px #0009;
+  border:1px solid #c89a5c;border-radius:6px;transition:transform .35s,border-color .35s;
+  transform:perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))
+}
+.partnerCard:is(:hover,:focus-visible){color:#fff3dd;border-color:#ffe8b1;translate:0 -4px}
+.portraitPrint{display:grid;width:100%;aspect-ratio:1;place-items:center;overflow:hidden;background:#2d1714}
+.portraitPrint img{width:100%;height:100%;object-fit:cover}
+.partnerCard:before{
+  content:"◆";position:absolute;left:50%;top:0;transform:translate(-50%,-40%) rotate(45deg);
+  background:#781318;color:#efc888;line-height:24px;width:24px;border:1px solid #ca9757;box-shadow:2px 3px 4px #0008
+}
+.partnerCard strong{display:grid;align-items:center;font:normal clamp(1.05rem,2.1vw,1.65rem)/1.16 Anton,sans-serif;min-height:2lh;letter-spacing:0;margin:20px auto 9px;text-wrap:balance;overflow-wrap:anywhere;max-width:100%}
+.partnerCard .craft{font-size:clamp(.85rem,1.28vw,1.03rem);letter-spacing:.08em;color:#e5ba7e}
+.visitStudio{display:inline-flex;align-items:center;gap:14px;color:#ffdb9c;border-bottom:1px solid #986d42;margin-top:38px;padding:8px 0}
+@media(min-width:801px) and (max-width:1150px){nav{gap:1.65vw;left:47%}nav a{font-size:1.48vw}}
+@media(max-width:800px){
+  section#partners{padding-inline:6vw}
+  .studioCast{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px;row-gap:30px}
+  .partnerCard{padding:7px 7px 16px}
+  .partnerCard strong{font-size:clamp(.95rem,4.35vw,1.4rem);margin-top:14px}
+  .partnerCard .craft{letter-spacing:.04em}
+  #partners h2{font-size:12vw}
+  #partners p{font-size:1rem}
 }
