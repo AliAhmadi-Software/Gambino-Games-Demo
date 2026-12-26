@@ -42,7 +42,8 @@ function wireTree(){
   line(deputy,s,s.y-24)
   ends.push(s)
  }
- const partners=all('.associate').map(box)
+ const cards=all('.associate').map(box)
+ const partners=cards.filter(p=>p.y===cards[0].y)
  if(partners.length){
   const k=(Math.max(...ends.map(s=>s.b))+partners[0].y)/2
   const xs=[...ends,...partners].map(node=>node.x)

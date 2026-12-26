@@ -145,3 +145,20 @@
   .council{grid-template-columns:40fr 35fr;padding-inline:8vw 1vw}
   .council .throne{justify-self:end}
 }
+
+.tree .partners{gap:clamp(10px,1.8vw,26px)}
+.tree .partners .file.associate{width:min(21vw,218px)}
+.tree .partners .associate h3{
+  text-wrap:balance;font-size:clamp(1.05rem,2vw,1.52rem);
+  line-height:1.16;min-height:2lh;display:grid;align-items:center
+}
+.tree .partners .associate .role{
+  text-wrap:balance;line-height:1.2;min-height:2lh;display:grid;align-items:center
+}
+.partnerSite{margin-top:32px;color:#edc18a;border-bottom:1px solid #96673d;padding:6px;letter-spacing:.13em}
+@media(max-width:760px){
+  .tree .partners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px;padding-inline:3vw;gap:18px 12px}
+  .tree .partners .file.associate{width:100%}
+  .tree .partners .associate h3{font-size:clamp(.97rem,4.35vw,1.35rem)}
+  .tree .partners .associate .rank{font-size:.82rem}
+}
