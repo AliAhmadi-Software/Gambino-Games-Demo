@@ -195,6 +195,8 @@ section#partners{
 }
 .partnerRank{font:1rem Barlow,sans-serif;letter-spacing:.13em;color:#d9af82;margin-top:16px;transform:translateZ(10px)}
 .partnerCard strong{display:grid;align-items:center;font:normal clamp(1.05rem,2.1vw,1.58rem)/1.16 Anton,sans-serif;min-height:2lh;letter-spacing:0;margin:6px auto 9px;text-wrap:balance;overflow-wrap:anywhere;max-width:100%;transform:translateZ(15px)}
+.partnerCard{container-type:inline-size}
+.partnerCard strong.oneLine{white-space:nowrap;font-size:min(14.5cqw,1.58rem);min-height:clamp(2.44rem,4.87vw,3.67rem)}
 .partnerCard .craft{font-size:clamp(.85rem,1.28vw,1.03rem);letter-spacing:.06em;color:#c7ccd1;transform:translateZ(6px)}
 .visitStudio{display:inline-flex;align-items:center;gap:14px;color:#ffdb9c;border-bottom:1px solid #986d42;margin-top:38px;padding:8px 0}
 @media(min-width:801px) and (max-width:1150px){nav{gap:1.65vw;left:47%}nav a{font-size:1.48vw}}
@@ -205,6 +207,7 @@ section#partners{
   .partnerSuit{top:12px;left:12px;width:21px;height:25px;font:17px/23px Georgia}
   .partnerRank{font-size:.84rem;margin-top:12px}
   .partnerCard strong{font-size:clamp(.95rem,4.35vw,1.4rem)}
+  .partnerCard strong.oneLine{font-size:min(14.5cqw,1.4rem);min-height:clamp(2.21rem,10.1vw,3.25rem)}
   .partnerCard .craft{letter-spacing:.04em}
   #partners h2{font-size:12vw}
   #partners p{font-size:1rem}
