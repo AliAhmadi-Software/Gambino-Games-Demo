@@ -33,7 +33,7 @@ dialog{padding:0;border:1px solid #603434;background:#100e0e;color:white;width:m
 #home{height:max(100svh,795px);align-items:end}.heroArt{top:48px;height:54%;background:linear-gradient(0deg,#060505 0%,#060505a1 13%,transparent 36%,transparent 88%,#060505 100%),url(boss.webp) 93% 50%/cover no-repeat}.title{width:100%;text-align:center;padding:0 3vw 96px}.title h1{font-size:min(17.3vw,10svh);margin:.2em auto}.title p{font-size:1.48rem}.title .eyebrow{justify-content:center;font-size:.81rem}.title .eyebrow:before{display:none}.actions{justify-content:center;margin-top:24px}.btn{font-size:.92rem;letter-spacing:.06em;padding:0 14px;gap:8px}.tools{bottom:18px;left:6%;right:6%}.tools a,#sound{font-size:.77rem}.title .btn svg{width:21px}h2{font-size:14vw}footer small{font-size:.75rem}footer a{font-size:.85rem}.tabs{gap:12px}.tabs button{font-size:.96rem}.hud{font-size:.9rem;gap:6px}.split{gap:20px}.split figure{margin-top:15px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}.waiting{opacity:1;translate:none;clip-path:none}}
 @media(max-width:372px){.scroll i{display:none}}
-.concept p,.about p{
+.concept p,.about p,#story p,#join p{
   font: normal clamp(1.04rem,1.3vw,1.18rem)/1.52 Barlow,sans-serif;
   text-transform:uppercase;
   letter-spacing:.065em;

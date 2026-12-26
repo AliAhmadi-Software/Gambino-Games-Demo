@@ -26,8 +26,10 @@ function wireTree(){
  }
  wires.replaceChildren()
  const boss=box($('.throne')),deputy=box($('.underboss')),advisor=box($('.advisor'))
- line(boss,deputy,boss.b+12)
- line(boss,advisor,boss.b+(advisor.y-boss.b)*.5,true)
+ line(boss,deputy,(boss.b+deputy.y)/2)
+ // The professor advises alongside the Boss, outside the reporting line.
+ const level=(advisor.y+advisor.b)/2
+ line({x:boss.x,b:level},{x:advisor.x,y:level},level,true)
  const units=all('.unit'), ends=[]
  for(const u of units){
   const capo=box(u.querySelector('.capo'))
