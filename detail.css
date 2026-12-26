@@ -7,3 +7,10 @@ header{position:absolute}
 h2{font-size:clamp(2rem,3vw,4rem);margin:0}
 .about p{margin:0;white-space:pre-wrap;font-size:1.15rem;max-width:65ch;color:#e0d8d3}
 @media(max-width:740px){.about{display:block}.about h2{margin-bottom:20px}.eyebrow{font-size:.85rem}header a{font-size:.83rem}}
+@media(max-width:740px){
+  .backdrop{height:clamp(260px,78vw,360px)}
+  .content{margin:-100px 6vw 56px}
+  .content h1{font-size:clamp(2.5rem,12.5vw,4.2rem)}
+  .gameIcon{width:90px}
+  .about{margin-top:30px;padding-top:25px}
+}

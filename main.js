@@ -7,10 +7,21 @@ function toggle(open){
 menu.onclick=()=>toggle(!header.classList.contains('open'))
 header.onclick=e=>{if(e.target.closest('a')) toggle(false)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)})
+const compact = matchMedia('(max-width: 800px), (max-height: 500px) and (max-width: 1000px)')
+function placeSound(){
+ const button=$('#sound')
+ if(compact.matches) header.insertBefore(button,menu)
+ else $('.tools').append(button)
+ toggle(false)
+}
+placeSound()
+compact.addEventListener('change',placeSound)
+document.addEventListener('click',e=>{if(!header.contains(e.target))toggle(false)})
 function sync(){
  header.classList.toggle('solid',scrollY>40)
  nav.forEach(a=>{const r=$(a.hash).getBoundingClientRect();a.classList.toggle('active',r.top<110&&r.bottom>=110)})
 }
+addEventListener('resize',sync)
 addEventListener('scroll',sync,{passive:true});sync()
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('waiting');io.unobserve(e.target)}}),{threshold:.08})
 all('.reveal').forEach(el=>{el.classList.add('waiting');io.observe(el)})
@@ -46,10 +57,11 @@ const music=$('#music'),sound=$('#sound')
 music.volume=.35
 sound.onclick=async()=>{
  if(!music.paused){ music.pause();return }
- try{await music.play()}catch{sound.lastElementChild.textContent='Retry music'}
+ try{await music.play()}catch{sound.lastElementChild.textContent='Retry music';sound.setAttribute('aria-label','Retry music')}
 }
 function showMusic(){
  sound.setAttribute('aria-pressed',!music.paused)
  sound.lastElementChild.textContent=music.paused?'Play music':'Pause music'
+ sound.setAttribute('aria-label',sound.lastElementChild.textContent)
 }
 music.onplay=music.onpause=showMusic

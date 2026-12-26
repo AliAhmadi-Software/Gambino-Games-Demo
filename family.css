@@ -212,3 +212,60 @@ section#partners{
   #partners h2{font-size:12vw}
   #partners p{font-size:1rem}
 }
+
+/* Size the tree from its available width, including browser gutters. */
+@media(max-width:1050px){
+  section#family{padding-inline:3%}
+  .tree .unit{min-width:0}
+  .tree .troops .file.soldier:only-child{width:min(95%,178px)}
+}
+@media(max-width:900px){
+  .tree .council{
+    padding:0 2% 0 9%;gap:12%;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+    margin:48px 0 0
+  }
+  .council .throne{width:min(100%,265px);min-width:0}
+  .council .throne .boss{width:100%}
+  .tree .council .file.advisor{width:min(100%,240px);min-width:0}
+  .tree .council .ace{width:64%;height:72%;top:15%;right:-10%}
+  .tree .council .ace.left{left:-10%}
+  .tree .council .boss h3{font-size:clamp(1.38rem,5.6vw,2.4rem);text-wrap:balance}
+  .tree .file,.tree .file:not(.boss):hover,.throne .boss:hover{transform:none}
+  .tree .file .frame{transform-style:flat}
+  .tree .file .rank,.tree .file h3{transform:none}
+}
+@media(max-width:760px){
+  #family h2{margin:0 auto 13px}
+  .familyMotto{margin-bottom:32px}
+  .familyMotto strong{font-size:.76rem}
+  .tree .council .boss{padding:5px}
+  .boss .rank{margin-top:12px;font-size:.92rem;letter-spacing:.18em}
+  .tree .council .boss .frame{padding:6px 6px 13px}
+  .tree .council .boss .role{font-size:.78rem}
+  .tree .council .advisor .role{font-size:clamp(.72rem,3vw,.93rem)}
+  .tree .council .advisor h3{font-size:clamp(1.04rem,4.7vw,1.45rem)}
+  .tree .council .advisor .rank{font-size:clamp(.7rem,2.8vw,.9rem)}
+  .tree .officers,.tree .divisions{gap:clamp(8px,2.5vw,14px);margin-top:42px}
+  .tree .officers .file.underboss{width:min(40vw,175px)}
+  .tree .divisions .file.capo,.tree .troops .file.soldier:only-child{width:min(100%,170px)}
+  .tree .troops:not(:empty){margin-top:28px}
+  .tree .divisions .frame{padding:4px 4px 11px;container-type:inline-size}
+  .tree .divisions .file:not(.boss) h3{
+    font-size:min(19cqw,1.35rem);min-height:2lh;line-height:1.13;word-spacing:20em;
+    margin:6px auto;max-width:100%;text-wrap:balance
+  }
+  .tree .divisions .file.soldier h3.long-name{font-size:min(13.45cqw,1.25rem);min-height:min(42.94cqw,3.05rem)}
+  .tree .divisions .file:not(.boss) .role{font-size:clamp(.7rem,13cqw,.85rem);line-height:1.14;min-height:2lh;display:grid;align-items:center;text-wrap:balance}
+  .tree .divisions .file:not(.boss) .rank{font-size:clamp(.7rem,3vw,.9rem);letter-spacing:.09em}
+  .tree .divisions .file:not(.boss) .suit{width:16px;height:19px;font-size:12px;line-height:17px}
+  .tree .file:not(.boss){border-radius:11px;box-shadow:0 2px #44201f,0 4px #210a08,0 12px 17px #0009}
+  .tree .officers .file h3{font-size:clamp(1.1rem,4.7vw,1.4rem)}
+  .tree .officers .file .role{font-size:.79rem}
+  #partners .studioCast{gap:22px clamp(10px,3vw,18px)}
+  #partners .partnerCard{transform:none;transform-style:flat;padding:10px 10px 15px}
+  #partners .partnerCard strong{position:relative;transform:none;font-size:min(13cqw,1.35rem);min-height:2lh;margin:7px auto}
+  #partners .partnerCard strong.oneLine{white-space:nowrap}
+  #partners .partnerRank{margin-top:11px;font-size:.8rem}
+  #partners .craft{font-size:clamp(.73rem,3vw,.9rem)}
+  #partners .visitStudio{min-height:44px}
+}

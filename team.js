@@ -1,5 +1,5 @@
 document.addEventListener('pointermove',e=>{
- if(motion.matches||e.pointerType==='touch')return
+ if(motion.matches||compact.matches||e.pointerType==='touch')return
  const target=e.target.closest('.tilt')
  if(!target)return
  const r=target.getBoundingClientRect()
