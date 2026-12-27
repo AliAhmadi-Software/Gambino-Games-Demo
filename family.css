@@ -105,14 +105,31 @@
 
 .council{display:flex;justify-content:center;width:100%;margin:58px 0 12px}
 .council .throne{margin:0}
+.tree .officers{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:clamp(14px,2vw,26px);
+}
+.tree .officers .file:not(.boss){width:min(100%,195px);min-width:0}
+.tree .officers .underboss{grid-area:1 / 3;margin-top:clamp(64px,7vw,96px)}
 .tree .officers .frame{container-type:inline-size}
-.tree .officers .file:not(.boss) .rank{font-size:min(11.4cqw,.94rem);letter-spacing:.035em}
+.tree .officers .file:not(.boss) .rank{font-size:min(11.4cqw,.94rem);letter-spacing:.045em}
 .tree .officers .file.boss_associate .rank{color:#efbf84}
 .tree .officers .file h3{
-  display:grid;align-items:center;max-width:100%;font-size:min(18.6cqw,1.65rem)
+  display:grid;align-items:center;max-width:100%;font-size:min(16cqw,1.55rem);
+  min-height:min(24cqw,2.35rem);margin:7px auto
 }
-.tree .officers .file .role{font-size:min(12cqw,.92rem)}
-.officers .underboss{grid-column:2}
+.tree .officers .file h3.extended{font-size:min(12.2cqw,1.3rem)}
+.tree .officers .file:not(.boss) .role{
+  font-size:min(10.7cqw,.92rem);line-height:1.16;letter-spacing:.02em;
+  min-height:2lh;display:grid;align-items:center;text-wrap:balance
+}
+@media(max-width:960px){
+  .tree .officers{
+    max-width:480px;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:44px clamp(26px,7vw,46px);margin-top:50px
+  }
+  .tree .officers .underboss{grid-area:auto / 1 / auto / -1;margin-top:0}
+}
 @media(max-width:900px){
   .council .boss h3{font-size:clamp(1.35rem,6.6vw,2.5rem)}
   .council .boss .rank:before,.council .boss .rank:after{margin:0 4px}
@@ -217,8 +234,8 @@ section#partners{
   .boss .rank{margin-top:12px;font-size:.92rem;letter-spacing:.18em}
   .tree .council .boss .frame{padding:6px 6px 13px}
   .tree .council .boss .role{font-size:.78rem}
-  .tree .officers,.tree .divisions{gap:clamp(8px,2.5vw,14px);margin-top:42px}
-  .tree .officers .file:not(.boss){width:min(100%,170px);min-width:0}
+  .tree .divisions{gap:clamp(8px,2.5vw,14px);margin-top:42px}
+  .tree .officers{max-width:405px}
   .tree .divisions .file.capo,.tree .troops .file.soldier:only-child{width:min(100%,170px)}
   .tree .troops:not(:empty){margin-top:28px}
   .tree .officers .frame,.tree .divisions .frame{padding:4px 4px 11px;container-type:inline-size}

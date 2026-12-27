@@ -25,8 +25,14 @@ function wireTree(){
  }
  wires.replaceChildren()
  const boss=box($('.throne')),deputy=box($('.underboss'))
- const crossbar=(boss.b+deputy.y)/2
- for(const seat of all('.officers > .file'))line(boss,box(seat),crossbar)
+ // The central line runs through the gap between adviser pairs on phones.
+ line(boss,deputy,(boss.b+deputy.y)/2)
+ const advisers=all('.officers .boss_associate').map(box)
+ for(const seat of advisers){
+  const above=advisers.filter(other=>other.y<seat.y)
+  const start=Math.max(boss.b,...above.map(other=>other.b))
+  line({x:boss.x,b:start},seat,(start+seat.y)/2)
+ }
  const units=all('.unit')
  for(const u of units){
   const capo=box(u.querySelector('.capo'))
