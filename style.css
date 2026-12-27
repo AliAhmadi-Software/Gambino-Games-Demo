@@ -29,21 +29,25 @@ p{color:#c3bebe;max-width:48ch}
   font-size:clamp(2.85rem,min(4.85vw,8svh),6.2rem);line-height:1.08;
   animation:open .85s .15s backwards
 }.actions{gap:16px;margin-top:clamp(28px,4.4vh,60px);animation:open .85s .25s both}
-/* Keep the halo outside the letters once the title reveal ends. */
-.title .neonSign{mask-image:none;animation:signOn .8s backwards}
+/* One line of lettering drawn to match the studio badge. */
+.title .neonSign{
+  width:min(48vw,92svh,1120px);aspect-ratio:6.3;
+  margin:clamp(20px,1.8vw,34px) 0 clamp(14px,1.4vw,28px);
+  mask-image:none;animation:signOn .8s backwards
+}
+.neonSign span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.neonSign svg{display:block;width:100%;height:100%;overflow:visible}
+.studioName{
+  fill:#fff2d7;stroke:#fffbee;
+  filter:drop-shadow(0 0 2px #ffe8b0) drop-shadow(0 0 8px #ffa54f87) drop-shadow(0 0 21px #ff71302b);
+  animation:neon 7.8s ease-in-out infinite
+}
+.studioGames{
+  fill:#fa1a25;stroke:#ff9281;stroke-width:1.35;
+  filter:drop-shadow(0 0 2px #ff3434) drop-shadow(0 0 8px #ff0015d9) drop-shadow(0 0 22px #f3001766);
+  animation:neon 6.3s -.28s ease-in-out infinite
+}
 @keyframes signOn{from{opacity:.2;transform:translateY(10px)}to{opacity:1;transform:none}}
-.neonSign span,.neonSign em{
-  --tube:#fff8e9;--bloom:#ffbe80;
-  color:var(--tube);-webkit-text-stroke:.007em #fffcee;
-  text-shadow:0 0 .025em var(--tube),0 0 .09em var(--bloom),0 0 .3em #ff862649;
-  animation:neon 7.8s ease-in-out infinite;
-}
-.neonSign em{
-  --tube:#ff292e;--bloom:#f4000d;
-  -webkit-text-stroke:.008em #ff8680;
-  text-shadow:0 0 .03em var(--tube),0 0 .1em var(--bloom),0 0 .34em #ff0015aa;
-  animation-duration:6.3s;animation-delay:-.28s;
-}
 @keyframes neon{
   0%,16%,18.6%,22%,24%,70%,73%,100%{opacity:1}
   17.2%,23%{opacity:.64}
@@ -82,7 +86,7 @@ footer{padding:25px var(--margin);justify-content:space-between;border-top:1px s
 dialog{padding:0;border:1px solid #603434;background:#100e0e;color:white;width:min(780px,96vw);max-width:96vw;max-height:98svh}dialog::backdrop{background:#000e}body:has(dialog[open]){overflow:hidden}@media(max-width:1000px){header{padding-inline:4vw}nav{gap:18px;left:47%}nav a,.contactBtn{font-size:.9rem}.contactBtn{padding:10px 14px}.title{padding-left:5vw}.btn{padding:0 20px}.split{gap:5vw}.heroArt{background-position:80% center}.tools{left:5vw;right:5vw}#home{min-height:640px}.eyebrow{font-size:.88rem}h1{font-size:10vw}}
 @media(max-width:800px){header,header.solid{padding:10px 5vw}header img,header.solid img{height:58px}.contactBtn{margin-left:auto}#menu{display:grid;align-content:center;gap:6px;padding:10px 0 10px 20px}#menu i{width:25px;height:2px;background:white}nav{display:none;position:absolute;top:100%;left:0;width:100%;transform:none;background:#090808;flex-direction:column;gap:5px;padding:12px 0 28px}nav a{font-size:1.25rem}header.open{background:#090808}header.open nav{display:flex}.split{grid-template-columns:1fr;gap:48px}.split figure{order:2}.split figure img{aspect-ratio:1.5}article{min-height:560px;justify-content:end;background:linear-gradient(0deg,#060606 15%,transparent 85%),url(car.webp) 73% top/auto 75% no-repeat;padding:32px 24px}.actions{gap:10px}.btn{font-size:.95rem;min-height:50px;padding:0 16px}#home{max-height:none;min-height:680px}.heroArt{background-position:76% center}.eyebrow{letter-spacing:.14em}.title h1{font-size:10vw}}
 @media(max-width:800px) and (orientation:portrait),(max-width:560px){
-#home{align-items:end}.heroArt{top:48px;height:54%;background:linear-gradient(0deg,#060505 0%,#060505a1 13%,transparent 36%,transparent 88%,#060505 100%),url(boss.webp) 93% 50%/cover no-repeat}.title{width:100%;text-align:center;padding:0 3vw 96px}.title h1{font-size:min(17.3vw,10svh);margin:.2em auto}.title .signature{font-size:clamp(2.35rem,11.8vw,3.8rem)}.title .eyebrow{justify-content:center;font-size:.81rem}.title .eyebrow:before{display:none}.actions{justify-content:center;margin-top:24px}.btn{font-size:.92rem;letter-spacing:.06em;padding:0 14px;gap:8px}.tools{bottom:18px;left:6%;right:6%}.tools a,#sound{font-size:.77rem}.title .btn svg{width:21px}h2{font-size:14vw}footer small{font-size:.75rem}footer a{font-size:.85rem}.tabs{gap:12px}.tabs button{font-size:.96rem}.hud{font-size:.9rem;gap:6px}.split{gap:20px}.split figure{margin-top:15px}}
+#home{align-items:end}.heroArt{top:48px;height:54%;background:linear-gradient(0deg,#060505 0%,#060505a1 13%,transparent 36%,transparent 88%,#060505 100%),url(boss.webp) 93% 50%/cover no-repeat}.title{width:100%;text-align:center;padding:0 3vw 96px}.title .signature{font-size:clamp(2.35rem,11.8vw,3.8rem)}.title .eyebrow{justify-content:center;font-size:.81rem}.title .eyebrow:before{display:none}.actions{justify-content:center;margin-top:24px}.btn{font-size:.92rem;letter-spacing:.06em;padding:0 14px;gap:8px}.tools{bottom:18px;left:6%;right:6%}.tools a,#sound{font-size:.77rem}.title .btn svg{width:21px}h2{font-size:14vw}footer small{font-size:.75rem}footer a{font-size:.85rem}.tabs{gap:12px}.tabs button{font-size:.96rem}.hud{font-size:.9rem;gap:6px}.split{gap:20px}.split figure{margin-top:15px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}.waiting{opacity:1;translate:none;clip-path:none}}
 @media(max-width:372px){.scroll i{display:none}}
 .concept p,.about p,#story p,#join p{
@@ -142,22 +146,28 @@ dialog{padding:0;border:1px solid #603434;background:#100e0e;color:white;width:m
     background:linear-gradient(0deg,#060505 0%,#060505c9 12%,transparent 34%,transparent 85%,#060505 100%),url(boss.webp) 92% center/cover no-repeat
   }
   #home .title{grid-row:2;grid-column:1;min-width:0;padding:0 4% calc(54px + env(safe-area-inset-bottom))}
-  #home .title h1{font-size:min(17vw,9.3svh);margin:.17em auto .12em}
+  #home .title .neonSign{width:min(100%,84svh);aspect-ratio:6.1;margin:clamp(14px,2.1svh,24px) auto clamp(10px,1.65svh,18px)}
   #home .title .eyebrow{font-size:clamp(.72rem,3.35vw,.96rem);color:#ff6667}
   #home .signature{font-size:min(12vw,6.6svh)}
   #home .actions{margin:clamp(14px,2.4svh,26px) auto 0;gap:10px;display:grid;grid-template-columns:1.12fr 1fr;max-width:435px}
   #home .btn{white-space:nowrap;min-height:clamp(46px,6.3svh,56px);font-size:clamp(.78rem,3.7vw,1.05rem);padding:0 4px;gap:6px}
   #home .btn svg{width:18px}
 }
-@media(orientation:landscape) and (max-height:500px) and (max-width:1000px){
+@media(orientation:landscape) and (max-width:800px),
+      (orientation:landscape) and (max-height:500px) and (max-width:1000px){
   #home{min-height:360px;max-height:none;align-items:center}
   header:not(.solid):not(.open) .contactBtn{margin-left:10px;margin-right:auto}
   #home .title{width:max-content;text-align:left;padding:54px 0 8px max(4vw,env(safe-area-inset-left))}
   #home .heroArt{top:0;height:100%;background:linear-gradient(90deg,#090505 0%,#08050599 41%,transparent 63%),url(boss.webp) 85% center/cover}
   #home .title .eyebrow{font-size:.7rem;justify-content:start}
-  #home .title h1{font-size:min(8vw,14svh);margin:.18em 0}
+  #home .title .neonSign{width:min(48vw,99svh);margin:14px 0 10px}
   #home .signature{font-size:8svh}
   #home .actions{margin-top:12px;gap:8px}
   #home .btn{min-height:44px;font-size:.76rem;padding:0 10px}
   #home .btn svg,#home .tools{display:none}
+}
+
+@media(orientation:landscape) and (max-width:800px) and (min-height:501px){
+  #home .heroArt{background-position:69% center}
+  #home .title .neonSign{width:46vw}
 }
