@@ -18,18 +18,15 @@ for(const phone of all('.phone'))phone.onclick=function(){this.classList.toggle(
 const tree=$('.tree'),wires=$('.wires')
 function wireTree(){
  const box=el=>({x:el.offsetLeft+el.offsetWidth/2,y:el.offsetTop,b:el.offsetTop+el.offsetHeight})
- const line=(a,b,k,indirect=false)=>{
+ const line=(a,b,k)=>{
   const p=document.createElementNS('http://www.w3.org/2000/svg','path')
   p.setAttribute('d','M'+a.x+' '+a.b+' V'+k+' H'+b.x+' V'+b.y)
-  if(indirect)p.setAttribute('class','indirect')
   wires.append(p)
  }
  wires.replaceChildren()
- const boss=box($('.throne')),deputy=box($('.underboss')),advisor=box($('.advisor'))
- line(boss,deputy,(boss.b+deputy.y)/2)
- // The professor advises alongside the Boss, outside the reporting line.
- const level=(advisor.y+advisor.b)/2
- line({x:boss.x,b:level},{x:advisor.x,y:level},level,true)
+ const boss=box($('.throne')),deputy=box($('.underboss'))
+ const crossbar=(boss.b+deputy.y)/2
+ for(const seat of all('.officers > .file'))line(boss,box(seat),crossbar)
  const units=all('.unit')
  for(const u of units){
   const capo=box(u.querySelector('.capo'))

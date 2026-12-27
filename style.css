@@ -29,6 +29,27 @@ p{color:#c3bebe;max-width:48ch}
   font-size:clamp(2.85rem,min(4.85vw,8svh),6.2rem);line-height:1.08;
   animation:open .85s .15s backwards
 }.actions{gap:16px;margin-top:clamp(28px,4.4vh,60px);animation:open .85s .25s both}
+/* Keep the halo outside the letters once the title reveal ends. */
+.title .neonSign{mask-image:none;animation:signOn .8s backwards}
+@keyframes signOn{from{opacity:.2;transform:translateY(10px)}to{opacity:1;transform:none}}
+.neonSign span,.neonSign em{
+  --tube:#fff8e9;--bloom:#ffbe80;
+  color:var(--tube);-webkit-text-stroke:.007em #fffcee;
+  text-shadow:0 0 .025em var(--tube),0 0 .09em var(--bloom),0 0 .3em #ff862649;
+  animation:neon 7.8s ease-in-out infinite;
+}
+.neonSign em{
+  --tube:#ff292e;--bloom:#f4000d;
+  -webkit-text-stroke:.008em #ff8680;
+  text-shadow:0 0 .03em var(--tube),0 0 .1em var(--bloom),0 0 .34em #ff0015aa;
+  animation-duration:6.3s;animation-delay:-.28s;
+}
+@keyframes neon{
+  0%,16%,18.6%,22%,24%,70%,73%,100%{opacity:1}
+  17.2%,23%{opacity:.64}
+  49%{opacity:.9}
+  71%{opacity:.8}
+}
 @keyframes open{from{opacity:0;transform:translateY(20px);clip-path:inset(0 0 95%)}to{opacity:1;transform:none;clip-path:inset(0)}}
 .btn{display:inline-flex;gap:12px;justify-content:center;background:#dd1921;padding:0 30px;min-height:56px;letter-spacing:.095em;color:white;border:1px solid transparent;border-radius:3px;font-size:1.09rem}.btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}.btn.alt{background:#0907076b;border-color:#ffffff70}.btn:hover{background:#fa2931;color:white;box-shadow:0 4px 36px #ed232b50}.alt:hover{background:#f7f2e6;color:black;box-shadow:none}
 .tools{position:absolute;bottom:4.5%;left:var(--margin);right:var(--margin);justify-content:space-between}.tools a,#sound{gap:13px;font-size:.87rem;letter-spacing:.17em;padding:9px 0}
